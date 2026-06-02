@@ -117,8 +117,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // Load drafts
   renderHistory();
   
-  // Load default layout template
-  loadSampleData();
+  // Trigger initial preview update
+  updatePreview();
 });
 
 function initTabs() {
@@ -1019,7 +1019,6 @@ function initActions() {
     document.getElementById('zoom-val').textContent = `${Math.round(zoomScale * 100)}%`;
   });
 
-  document.getElementById('btn-load-sample').addEventListener('click', loadSampleData);
   document.getElementById('btn-clear').addEventListener('click', clearForm);
   document.getElementById('btn-export').addEventListener('click', exportData);
   document.getElementById('btn-import').addEventListener('change', importData);
