@@ -122,13 +122,10 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function initTabs() {
-  const tabs = document.querySelectorAll('.tab-btn');
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      tabs.forEach(t => t.classList.remove('active'));
-      tab.classList.add('active');
-      
-      activeType = tab.getAttribute('data-type');
+  const typeSelect = document.getElementById('receipt-type-select');
+  if (typeSelect) {
+    typeSelect.addEventListener('change', (e) => {
+      activeType = e.target.value;
       
       // Toggle form panels
       document.querySelectorAll('.receipt-form').forEach(f => f.classList.remove('active'));
@@ -140,7 +137,7 @@ function initTabs() {
       
       updatePreview();
     });
-  });
+  }
 }
 
 /* ==========================================================================
@@ -822,10 +819,11 @@ function importData(e) {
         return;
       }
 
-      // Switch to correct tab
-      const tabBtn = document.querySelector(`.tab-btn[data-type="${data.type}"]`);
-      if (tabBtn) {
-        tabBtn.click();
+      // Switch to correct type in select dropdown
+      const typeSelect = document.getElementById('receipt-type-select');
+      if (typeSelect) {
+        typeSelect.value = data.type;
+        typeSelect.dispatchEvent(new Event('change'));
       }
 
       // Load basic inputs
@@ -952,9 +950,12 @@ function loadHistoryItem(index) {
 
   const data = item.data;
   
-  // Trigger tab change
-  const tabBtn = document.querySelector(`.tab-btn[data-type="${data.type}"]`);
-  if (tabBtn) tabBtn.click();
+  // Trigger dropdown selection change
+  const typeSelect = document.getElementById('receipt-type-select');
+  if (typeSelect) {
+    typeSelect.value = data.type;
+    typeSelect.dispatchEvent(new Event('change'));
+  }
 
   // Populate basic inputs
   for (const [id, value] of Object.entries(data.inputs)) {

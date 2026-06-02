@@ -25,28 +25,17 @@
       </div>
       
       <!-- Receipt Type Tabs -->
-      <nav class="receipt-tabs">
-        <button class="tab-btn active" data-type="official-receipt">
-          <span class="tab-icon">🏢</span>
-          <span class="tab-label">Official Receipt (OR)</span>
-        </button>
-        <button class="tab-btn" data-type="acknowledgement-receipt">
-          <span class="tab-icon">✍️</span>
-          <span class="tab-label">Acknowledgement (AR)</span>
-        </button>
-        <button class="tab-btn" data-type="collection-receipt">
-          <span class="tab-icon">📱</span>
-          <span class="tab-label">Collection / Digital Receipt</span>
-        </button>
-        <button class="tab-btn" data-type="disbursement-voucher">
-          <span class="tab-icon">📊</span>
-          <span class="tab-label">Disbursement Voucher</span>
-        </button>
-        <button class="tab-btn" data-type="reimbursement-form">
-          <span class="tab-icon">💵</span>
-          <span class="tab-label">Reimbursement Form</span>
-        </button>
-      </nav>
+      <!-- Receipt Type Dropdown -->
+      <div class="receipt-select-container">
+        <label for="receipt-type-select" class="select-label">Select Document Type</label>
+        <select id="receipt-type-select" class="receipt-dropdown">
+          <option value="official-receipt">🏢 Official Receipt (OR)</option>
+          <option value="acknowledgement-receipt">✍️ Acknowledgement (AR)</option>
+          <option value="collection-receipt">📱 Collection / Digital Receipt</option>
+          <option value="disbursement-voucher">📊 Disbursement Voucher</option>
+          <option value="reimbursement-form">💵 Reimbursement Form</option>
+        </select>
+      </div>
       
       <!-- Dynamic Form Area -->
       <div class="form-container">
