@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Receipt & Documentation Generator</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+  <div class="app-container">
+    
+    <!-- Left Panel: Navigation, Form Inputs, Controls -->
+    <aside class="sidebar-panel">
+      <div class="brand">
+        <div class="logo-icon">🩺</div>
+        <div class="brand-text">
+          <h1>BMS - PLM</h1>
+          <p>Brotherhood of Medical Scholars</p>
+        </div>
+      </div>
+      
+      <!-- Receipt Type Tabs -->
+      <nav class="receipt-tabs">
+        <button class="tab-btn active" data-type="official-receipt">
+          <span class="tab-icon">🏢</span>
+          <span class="tab-label">Official Receipt (OR)</span>
+        </button>
+        <button class="tab-btn" data-type="acknowledgement-receipt">
+          <span class="tab-icon">✍️</span>
+          <span class="tab-label">Acknowledgement (AR)</span>
+        </button>
+        <button class="tab-btn" data-type="collection-receipt">
+          <span class="tab-icon">📱</span>
+          <span class="tab-label">Collection / Digital Receipt</span>
+        </button>
+        <button class="tab-btn" data-type="disbursement-voucher">
+          <span class="tab-icon">📊</span>
+          <span class="tab-label">Disbursement Voucher</span>
+        </button>
+        <button class="tab-btn" data-type="reimbursement-form">
+          <span class="tab-icon">💵</span>
+          <span class="tab-label">Reimbursement Form</span>
+        </button>
+      </nav>
+      
+      <!-- Dynamic Form Area -->
+      <div class="form-container">
+        
+        <!-- 1. Official Receipt Form -->
+        <form id="form-official-receipt" class="receipt-form active">
+          <h3>Official Receipt / Sales Invoice Details</h3>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="or-vendor-name">Organization / Vendor Name</label>
+              <input type="text" id="or-vendor-name" value="Brotherhood of Medical Scholars">
+            </div>
+            <div class="form-group">
+              <label for="or-number">OR / Invoice No.</label>
+              <input type="text" id="or-number" placeholder="OR-2026-0001">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="or-vendor-address">Organization Address</label>
+            <input type="text" id="or-vendor-address" value="Pamantasan ng Lungsod ng Maynila, General Luna cor. Muralla St., Intramuros, Manila">
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="or-vendor-tin">Accreditation Details</label>
+              <input type="text" id="or-vendor-tin" value="PLM Accredited Student Organization">
+            </div>
+            <div class="form-group">
+              <label for="or-vendor-phone">Contact Number</label>
+              <input type="text" id="or-vendor-phone" placeholder="N/A">
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="or-date">Transaction Date</label>
+              <input type="date" id="or-date">
+            </div>
+            <div class="form-group">
+              <label for="or-payment-method">Payment Method</label>
+              <select id="or-payment-method">
+                <option value="Cash">Cash</option>
+                <option value="GCash">GCash</option>
+                <option value="Credit Card">Credit Card</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Check">Check</option>
+              </select>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          
+          <div class="form-group">
+            <label for="or-buyer-name">Buyer Name (Paid By)</label>
+            <input type="text" id="or-buyer-name" placeholder="John Doe">
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="or-buyer-tin">Buyer TIN (Optional)</label>
+              <input type="text" id="or-buyer-tin" placeholder="111-222-333-000">
+            </div>
+            <div class="form-group">
+              <label for="or-buyer-style">Business Style</label>
+              <input type="text" id="or-buyer-style" placeholder="Retail / Individual">
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          
+          <div class="items-section">
+            <div class="items-header">
+              <h4>Line Items</h4>
+              <button type="button" class="btn btn-secondary btn-small" id="or-add-item-btn">+ Add Item</button>
+            </div>
+            <div class="items-list" id="or-items-list">
+              <!-- Dynamically populated rows -->
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="or-vat-rate">VAT Rate (%)</label>
+              <input type="number" id="or-vat-rate" value="12" step="0.1">
+            </div>
+            <div class="form-group checkbox-group">
+              <label for="or-vat-inclusive">
+                <input type="checkbox" id="or-vat-inclusive" checked>
+                Prices are VAT Inclusive
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <!-- 2. Acknowledgement Receipt Form -->
+        <form id="form-acknowledgement-receipt" class="receipt-form">
+          <h3>Acknowledgement Receipt Details</h3>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="ar-number">Receipt No.</label>
+              <input type="text" id="ar-number" placeholder="AR-2026-005">
+            </div>
+            <div class="form-group">
+              <label for="ar-date">Date</label>
+              <input type="date" id="ar-date">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="ar-received-from">Received From</label>
+            <input type="text" id="ar-received-from" placeholder="Full name of payer">
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="ar-amount">Amount (Numbers)</label>
+              <input type="number" id="ar-amount" placeholder="5000" step="0.01">
+            </div>
+            <div class="form-group">
+              <label for="ar-currency">Currency</label>
+              <select id="ar-currency">
+                <option value="PHP">PHP (₱)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="ar-amount-words">Amount (Words)</label>
+            <input type="text" id="ar-amount-words" placeholder="Five thousand pesos only" readonly>
+            <small class="helper-text">Auto-generated. You can modify it in script if needed.</small>
+          </div>
+          
+          <div class="form-group">
+            <label for="ar-purpose">For the Purpose of (Particulars)</label>
+            <textarea id="ar-purpose" rows="2" placeholder="Payment for custom website design services."></textarea>
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="ar-received-by">Received By (Printed Name)</label>
+              <input type="text" id="ar-received-by" placeholder="Juan dela Cruz">
+            </div>
+            <div class="form-group">
+              <label for="ar-received-by-title">Position/Title</label>
+              <input type="text" id="ar-received-by-title" placeholder="Project Manager">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="ar-signature-line">Signature Style</label>
+            <select id="ar-signature-line">
+              <option value="classic">Elegant Handwrite</option>
+              <option value="modern">Clean Modern Script</option>
+              <option value="none">Blank (Sign manually after printing)</option>
+            </select>
+          </div>
+        </form>
+
+        <!-- 3. Collection Receipt Form -->
+        <form id="form-collection-receipt" class="receipt-form">
+          <h3>Collection / Digital Receipt Details</h3>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="cr-style-select">Receipt Theme</label>
+              <select id="cr-style-select">
+                <option value="digital">Mobile Wallet Style (Digital)</option>
+                <option value="classic">Standard Paper Collection Slip</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="cr-date">Date & Time</label>
+              <input type="datetime-local" id="cr-date">
+            </div>
+          </div>
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="cr-ref-number">Reference / Txn No.</label>
+              <div class="input-with-action">
+                <input type="text" id="cr-ref-number" placeholder="TXN-98230912">
+                <button type="button" class="btn btn-secondary btn-small" id="cr-gen-ref-btn">⚡ Gen</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="cr-status">Payment Status</label>
+              <select id="cr-status">
+                <option value="Success">Success / Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Failed">Failed</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="cr-payer">Sender / Member Name</label>
+            <input type="text" id="cr-payer" placeholder="Jane Smith">
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="cr-amount">Amount</label>
+              <input type="number" id="cr-amount" placeholder="1500" step="0.01">
+            </div>
+            <div class="form-group">
+              <label for="cr-method">Payment Channel</label>
+              <select id="cr-method">
+                <option value="GCash">GCash</option>
+                <option value="Maya">Maya</option>
+                <option value="Bank Transfer">Bank Transfer</option>
+                <option value="Cash Payment">Cash Payment</option>
+                <option value="Card Payment">Card Payment</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="cr-purpose">Purpose (Description)</label>
+            <input type="text" id="cr-purpose" placeholder="Annual Association Dues 2026">
+          </div>
+
+          <div class="form-group">
+            <label for="cr-receiver">Receiver / Organization Name</label>
+            <input type="text" id="cr-receiver" value="Brotherhood of Medical Scholars">
+          </div>
+        </form>
+
+        <!-- 4. Disbursement Voucher Form -->
+        <form id="form-disbursement-voucher" class="receipt-form">
+          <h3>Disbursement Voucher Details</h3>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="dv-number">Voucher No.</label>
+              <input type="text" id="dv-number" placeholder="DV-2026-042">
+            </div>
+            <div class="form-group">
+              <label for="dv-date">Voucher Date</label>
+              <input type="date" id="dv-date">
+            </div>
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="dv-payee">Paid To (Officer/Vendor)</label>
+              <input type="text" id="dv-payee" placeholder="Officer / Project Lead Name">
+            </div>
+            <div class="form-group">
+              <label for="dv-project">Project / Event Name</label>
+              <input type="text" id="dv-project" placeholder="Tech Seminar 2026">
+            </div>
+          </div>
+          
+          <hr class="form-divider">
+          
+          <div class="items-section">
+            <div class="items-header">
+              <h4>Disbursement Breakdown</h4>
+              <button type="button" class="btn btn-secondary btn-small" id="dv-add-item-btn">+ Add Line</button>
+            </div>
+            <div class="items-list" id="dv-items-list">
+              <!-- Dynamically populated rows -->
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="dv-prepared-by">Prepared By</label>
+              <input type="text" id="dv-prepared-by" placeholder="Accountant Name">
+            </div>
+            <div class="form-group">
+              <label for="dv-approved-by">Approved By</label>
+              <input type="text" id="dv-approved-by" placeholder="President Name">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="dv-received-by">Received By (Disbursed to)</label>
+            <input type="text" id="dv-received-by" placeholder="Payee's Signature Representative">
+          </div>
+        </form>
+
+        <!-- 5. Reimbursement Form Form -->
+        <form id="form-reimbursement-form" class="receipt-form">
+          <h3>Reimbursement Request Details</h3>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="rr-number">Request No.</label>
+              <input type="text" id="rr-number" placeholder="EXP-2026-088">
+            </div>
+            <div class="form-group">
+              <label for="rr-date">Request Date</label>
+              <input type="date" id="rr-date">
+            </div>
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="rr-claimant">Claimant Name (Member)</label>
+              <input type="text" id="rr-claimant" placeholder="Sarah Connor">
+            </div>
+            <div class="form-group">
+              <label for="rr-purpose">Overall Purpose</label>
+              <input type="text" id="rr-purpose" placeholder="Office Supplies Reimbursement">
+            </div>
+          </div>
+
+          <hr class="form-divider">
+          
+          <div class="items-section">
+            <div class="items-header">
+              <h4>Expense List & Attached Receipts</h4>
+              <button type="button" class="btn btn-secondary btn-small" id="rr-add-item-btn">+ Add Expense</button>
+            </div>
+            <div class="items-list" id="rr-items-list">
+              <!-- Dynamically populated rows -->
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="form-group">
+            <label for="rr-attachments">Attached Receipts Notes</label>
+            <textarea id="rr-attachments" rows="2" placeholder="Attached: Official Receipt #OR-9871, GCash Screenshot Ref #4190823"></textarea>
+          </div>
+          
+          <div class="form-group-row">
+            <div class="form-group">
+              <label for="rr-verified-by">Verified By (Auditor)</label>
+              <input type="text" id="rr-verified-by" placeholder="Internal Auditor">
+            </div>
+            <div class="form-group">
+              <label for="rr-approved-by">Approved For Payment</label>
+              <input type="text" id="rr-approved-by" placeholder="Treasurer Name">
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Action Panel -->
+      <div class="action-panel">
+        <button class="btn btn-primary" id="btn-print">
+          <span class="btn-icon">🖨️</span> Print / Save PDF
+        </button>
+        
+        <div class="action-grid">
+          <button class="btn btn-secondary" id="btn-load-sample">Load Sample</button>
+          <button class="btn btn-secondary" id="btn-clear">Clear Form</button>
+          <button class="btn btn-secondary" id="btn-export">Export JSON</button>
+          <button class="btn btn-secondary btn-file-input">
+            Import JSON
+            <input type="file" id="btn-import" accept=".json">
+          </button>
+        </div>
+      </div>
+      
+      <!-- Theme Switcher and Saved History -->
+      <div class="sidebar-footer">
+        <div class="theme-switch-container" style="display: none;">
+          <span>Theme Mode</span>
+          <button id="theme-toggle-btn" class="theme-toggle">☀️ Light Mode</button>
+        </div>
+        
+        <div class="history-section">
+          <h4>Recent Drafts</h4>
+          <ul class="history-list" id="history-list">
+            <!-- Populated via javascript -->
+            <li class="empty-history">No saved drafts yet.</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- Right Panel: Live Preview Panel -->
+    <main class="preview-panel">
+      <div class="preview-header">
+        <div class="badge">LIVE PREVIEW</div>
+        <div class="preview-zoom-controls">
+          <span class="zoom-label">Zoom:</span>
+          <button class="zoom-btn" id="zoom-out">-</button>
+          <span id="zoom-val">100%</span>
+          <button class="zoom-btn" id="zoom-in">+</button>
+        </div>
+      </div>
+      
+      <div class="preview-viewport" id="preview-viewport">
+        
+        <!-- Live Receipt Container -->
+        <div class="receipt-canvas" id="receipt-canvas">
+          
+          <!-- 1. Official Receipt Preview -->
+          <div id="preview-official-receipt" class="receipt-preview-box thermal-receipt active">
+            <div class="thermal-header">
+              <h2 id="view-or-vendor-name" class="thermal-vendor">BROTHERHOOD OF MEDICAL SCHOLARS</h2>
+              <p id="view-or-vendor-address" class="thermal-address">Pamantasan ng Lungsod ng Maynila, General Luna cor. Muralla St., Intramuros, Manila</p>
+              <p>Accreditation: <span id="view-or-vendor-tin">PLM Accredited Student Organization</span></p>
+              <p>TEL: <span id="view-or-vendor-phone">N/A</span></p>
+              <div class="thermal-line">------------------------------------</div>
+              <h3 class="thermal-title">OFFICIAL RECEIPT</h3>
+              <div class="thermal-line">------------------------------------</div>
+            </div>
+            
+            <div class="thermal-meta">
+              <div class="meta-row"><span>OR NO:</span> <strong id="view-or-number">OR-2026-0001</strong></div>
+              <div class="meta-row"><span>DATE:</span> <span id="view-or-date">06/02/2026</span></div>
+              <div class="meta-row"><span>PAYMENT:</span> <span id="view-or-payment-method">CASH</span></div>
+            </div>
+            
+            <div class="thermal-line">------------------------------------</div>
+            
+            <div class="thermal-buyer">
+              <div class="meta-row"><span>SOLD TO:</span> <span id="view-or-buyer-name">John Doe</span></div>
+              <div class="meta-row"><span>TIN:</span> <span id="view-or-buyer-tin">-</span></div>
+              <div class="meta-row"><span>STYLE:</span> <span id="view-or-buyer-style">Retail</span></div>
+            </div>
+            
+            <div class="thermal-line">------------------------------------</div>
+            
+            <table class="thermal-table">
+              <thead>
+                <tr>
+                  <th align="left">QTY/ITEM</th>
+                  <th align="right">PRICE</th>
+                  <th align="right">AMOUNT</th>
+                </tr>
+              </thead>
+              <tbody id="view-or-items">
+                <!-- Javascript populated line items -->
+              </tbody>
+            </table>
+            
+            <div class="thermal-line">------------------------------------</div>
+            
+            <div class="thermal-totals">
+              <div class="total-row"><span>SUBTOTAL</span> <span id="view-or-subtotal">₱0.00</span></div>
+              <div class="total-row"><span>12% VAT</span> <span id="view-or-vat">₱0.00</span></div>
+              <div class="total-row total-grand"><span>TOTAL</span> <span id="view-or-total">₱0.00</span></div>
+            </div>
+            
+            <div class="thermal-line">------------------------------------</div>
+            
+            <div class="thermal-vat-details">
+              <div class="total-row"><span>VATable Sales</span> <span id="view-or-vatable">₱0.00</span></div>
+              <div class="total-row"><span>VAT-Exempt Sales</span> <span>₱0.00</span></div>
+              <div class="total-row"><span>Zero Rated Sales</span> <span>₱0.00</span></div>
+            </div>
+            
+            <div class="thermal-line">------------------------------------</div>
+            
+            <div class="thermal-footer">
+              <p>Thank You for Your Business!</p>
+              <p class="small-disclaimer">This receipt was digitally generated for record-keeping and official organizational documentation.</p>
+              <p class="sys-timestamp" id="view-or-sys-time">Generated: 06/02/2026 16:41:22</p>
+            </div>
+          </div>
+          
+          <!-- 2. Acknowledgement Receipt Preview -->
+          <div id="preview-acknowledgement-receipt" class="receipt-preview-box slip-receipt">
+            <div class="slip-header-border"></div>
+            <div class="slip-content">
+              <div class="slip-title-container">
+                <h2>ACKNOWLEDGEMENT RECEIPT</h2>
+                <div class="slip-number">No. <span id="view-ar-number">AR-2026-005</span></div>
+              </div>
+              
+              <div class="slip-date-row">
+                Date: <span id="view-ar-date" class="slip-underlined">06/02/2026</span>
+              </div>
+              
+              <div class="slip-body">
+                I hereby acknowledge receipt of the sum of 
+                <span id="view-ar-currency-symbol" class="strong-currency">₱</span>
+                <span id="view-ar-amount" class="slip-underlined slip-amount-val">5,000.00</span> 
+                (<span id="view-ar-amount-words" class="slip-underlined italic-words">Five Thousand Pesos Only</span>)
+                from <span id="view-ar-received-from" class="slip-underlined font-bold-name">John Doe</span>, 
+                as full/partial payment for 
+                <span id="view-ar-purpose" class="slip-underlined font-purpose">Payment for custom website design services.</span>
+              </div>
+              
+              <div class="slip-signatures">
+                <div class="signature-box">
+                  <div class="signature-line-graphic" id="view-ar-sig-graphic">
+                    <span class="fake-signature signature-classic" id="ar-sig-text">Juan dela Cruz</span>
+                  </div>
+                  <div class="signature-name" id="view-ar-received-by">Juan dela Cruz</div>
+                  <div class="signature-title" id="view-ar-received-by-title">Project Manager</div>
+                  <div class="signature-caption">Receiver's Signature / Printed Name</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 3. Collection Receipt Preview -->
+          <div id="preview-collection-receipt" class="receipt-preview-box digital-receipt-container">
+            <!-- Digital E-Wallet Receipt Mode -->
+            <div class="digital-wallet-theme" id="cr-digital-theme-box">
+              <div class="wallet-header">
+                <div class="status-icon success-icon">✓</div>
+                <h3 id="view-cr-status">Transaction Successful</h3>
+                <span class="wallet-timestamp" id="view-cr-date">June 2, 2026 - 04:41 PM</span>
+              </div>
+              
+              <div class="wallet-amount-card">
+                <div class="wallet-currency" id="view-cr-wallet-currency">₱</div>
+                <div class="wallet-amount-val" id="view-cr-amount">1,500.00</div>
+              </div>
+              
+              <div class="wallet-details">
+                <div class="wallet-row">
+                  <span class="w-label">Payment Channel</span>
+                  <span class="w-val" id="view-cr-method">GCash</span>
+                </div>
+                <div class="wallet-row">
+                  <span class="w-label">Reference Number</span>
+                  <span class="w-val monospace" id="view-cr-ref-number">TXN-98230912</span>
+                </div>
+                <hr class="w-divider">
+                <div class="wallet-row">
+                  <span class="w-label">Paid To (Organization)</span>
+                  <span class="w-val font-semibold" id="view-cr-receiver">Brotherhood of Medical Scholars</span>
+                </div>
+                <div class="wallet-row">
+                  <span class="w-label">Paid By (Sender)</span>
+                  <span class="w-val" id="view-cr-payer">Jane Smith</span>
+                </div>
+                <div class="wallet-row">
+                  <span class="w-label">Purpose</span>
+                  <span class="w-val italic" id="view-cr-purpose">Annual Association Dues 2026</span>
+                </div>
+              </div>
+              <div class="wallet-footer-tag">
+                <p>Digital Transaction Receipt</p>
+                <small>Secured and verified online payment</small>
+              </div>
+            </div>
+            
+            <!-- Classic Paper Collection Slip Mode (Hidden by default in CSS, toggled in App.js) -->
+            <div class="classic-collection-theme" id="cr-classic-theme-box" style="display:none;">
+              <div class="classic-collection-header">
+                <h2>COLLECTION RECEIPT</h2>
+                <div class="classic-col-ref">Ref No: <strong id="view-cr-classic-ref">TXN-98230912</strong></div>
+              </div>
+              <hr>
+              <div class="classic-col-body">
+                <div class="cc-row">
+                  <span><strong>Date:</strong> <span id="view-cr-classic-date">06/02/2026</span></span>
+                  <span><strong>Payment Method:</strong> <span id="view-cr-classic-method">GCash</span></span>
+                </div>
+                <p>Received from member <strong id="view-cr-classic-payer">Jane Smith</strong> the sum of <strong id="view-cr-classic-amount">₱1,500.00</strong> representing payment for <span id="view-cr-classic-purpose" class="italic">Annual Association Dues 2026</span>.</p>
+              </div>
+              <div class="classic-col-footer">
+                <div class="cc-sign">
+                  <div class="cc-sig-line"></div>
+                  <p id="view-cr-classic-receiver">Brotherhood of Medical Scholars</p>
+                  <small>Authorized Receiver</small>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 4. Disbursement Voucher Preview -->
+          <div id="preview-disbursement-voucher" class="receipt-preview-box voucher-receipt">
+            <div class="voucher-header">
+              <div class="voucher-logo-area">
+                <h2>DISBURSEMENT VOUCHER</h2>
+                <p class="voucher-org-sub">Financial Management Services</p>
+              </div>
+              <div class="voucher-meta-grid">
+                <div class="v-meta-cell">
+                  <span class="cell-lbl">VOUCHER NO.</span>
+                  <strong class="cell-val" id="view-dv-number">DV-2026-042</strong>
+                </div>
+                <div class="v-meta-cell">
+                  <span class="cell-lbl">DATE</span>
+                  <span class="cell-val" id="view-dv-date">06/02/2026</span>
+                </div>
+              </div>
+            </div>
+            
+            <div class="voucher-payee-info">
+              <div class="payee-row">
+                <div class="p-field flex-2">
+                  <span class="p-lbl">PAID TO (Payee):</span>
+                  <strong class="p-val" id="view-dv-payee">Officer Name</strong>
+                </div>
+                <div class="p-field flex-1">
+                  <span class="p-lbl">PROJECT/EVENT:</span>
+                  <span class="p-val" id="view-dv-project">Tech Seminar 2026</span>
+                </div>
+              </div>
+            </div>
+            
+            <table class="voucher-table">
+              <thead>
+                <tr>
+                  <th width="15%">ACCOUNT CODE</th>
+                  <th width="65%">PARTICULARS / EXPLANATION</th>
+                  <th width="20%" class="text-right">AMOUNT</th>
+                </tr>
+              </thead>
+              <tbody id="view-dv-items">
+                <!-- Dynamically populated breakdown -->
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2" class="text-right font-bold">TOTAL DISBURSEMENT:</td>
+                  <td class="text-right font-bold" id="view-dv-total">₱0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+            
+            <div class="voucher-signoffs">
+              <div class="sign-block">
+                <span class="sign-lbl">PREPARED BY:</span>
+                <div class="sign-space"></div>
+                <strong class="sign-val" id="view-dv-prepared-by">Accountant Name</strong>
+                <span class="sign-desc">Accountant / Treasurer</span>
+              </div>
+              <div class="sign-block">
+                <span class="sign-lbl">APPROVED BY:</span>
+                <div class="sign-space"></div>
+                <strong class="sign-val" id="view-dv-approved-by">President Name</strong>
+                <span class="sign-desc">Executive Officer</span>
+              </div>
+              <div class="sign-block">
+                <span class="sign-lbl">RECEIVED PAYMENT:</span>
+                <div class="sign-space-line"></div>
+                <strong class="sign-val" id="view-dv-received-by">Payee Signature Representative</strong>
+                <span class="sign-desc">Signature of Payee / Date Received</span>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 5. Reimbursement Request Preview -->
+          <div id="preview-reimbursement-form" class="receipt-preview-box reimbursement-receipt">
+            <div class="reimb-letterhead">
+              <h2>EXPENSE REIMBURSEMENT FORM</h2>
+              <p>Submit itemized out-of-pocket expenses with original commercial receipts attached.</p>
+            </div>
+            
+            <div class="reimb-meta-grid">
+              <div class="rm-row">
+                <div class="rm-cell"><strong>Claimant:</strong> <span id="view-rr-claimant">Sarah Connor</span></div>
+                <div class="rm-cell"><strong>Req Date:</strong> <span id="view-rr-date">06/02/2026</span></div>
+              </div>
+              <div class="rm-row">
+                <div class="rm-cell"><strong>Request No:</strong> <strong id="view-rr-number">EXP-2026-088</strong></div>
+                <div class="rm-cell"><strong>Purpose:</strong> <span id="view-rr-purpose">Office Supplies Reimbursement</span></div>
+              </div>
+            </div>
+            
+            <table class="reimb-table">
+              <thead>
+                <tr>
+                  <th width="15%">EXPENSE DATE</th>
+                  <th width="45%">DESCRIPTION / DETAILS</th>
+                  <th width="20%">RECEIPT / REF NO.</th>
+                  <th width="20%" class="text-right">AMOUNT</th>
+                </tr>
+              </thead>
+              <tbody id="view-rr-items">
+                <!-- Dynamically populated table -->
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="3" class="text-right font-bold">TOTAL REIMBURSEMENT CLAIM:</td>
+                  <td class="text-right font-bold font-large" id="view-rr-total">₱0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+            
+            <div class="reimb-attachments-section">
+              <h4>ATTACHMENTS & PROOF OF EXPENDITURE</h4>
+              <p class="attachments-desc">Below are the receipts verified as attached to this physical reimbursement voucher before disbursement:</p>
+              <div class="attachments-list-view" id="view-rr-attachments">
+                <!-- Javascript populated checklist -->
+              </div>
+            </div>
+            
+            <div class="reimb-signoffs">
+              <div class="reimb-sign-block">
+                <span class="rs-lbl">CLAIMANT SIGNATURE:</span>
+                <div class="rs-space"></div>
+                <strong class="rs-val" id="view-rr-claimant-sig">Sarah Connor</strong>
+                <span class="rs-desc">Submitted By / Claimant</span>
+              </div>
+              <div class="reimb-sign-block">
+                <span class="rs-lbl">VERIFIED BY (Auditor):</span>
+                <div class="rs-space"></div>
+                <strong class="rs-val" id="view-rr-verified-by">Internal Auditor</strong>
+                <span class="rs-desc">Audit & Records Committee</span>
+              </div>
+              <div class="reimb-sign-block">
+                <span class="rs-lbl">APPROVED FOR PAYMENT:</span>
+                <div class="rs-space"></div>
+                <strong class="rs-val" id="view-rr-approved-by">Treasurer Name</strong>
+                <span class="rs-desc">Treasurer / Approving Officer</span>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </main>
+    
+  </div>
+
+  <!-- Notification Popup Toast -->
+  <div class="toast-notification" id="toast">Saved successfully!</div>
+
+  <!-- Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
